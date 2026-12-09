@@ -1,0 +1,27 @@
+environmentRecipes:
+  - id: docker-ssh
+    name: Local Docker (SSH)
+    create: ./scripts/orca-vm/docker-ssh-create.sh
+    suspend: ./scripts/orca-vm/docker-ssh-suspend.sh
+    resume: ./scripts/orca-vm/docker-ssh-resume.sh
+    destroy: ./scripts/orca-vm/docker-ssh-destroy.sh
+    timeoutSeconds:
+      create: 600
+      suspend: 60
+      resume: 120
+      destroy: 60
+    passEnv:
+      - GH_TOKEN
+      - GITHUB_TOKEN
+      - GH_CONFIG_DIR
+      - DOCKER_HOST
+      - DOCKER_CONTEXT
+      - DOCKER_CONFIG
+      - DOCKER_TLS_VERIFY
+      - DOCKER_CERT_PATH
+      - DBUS_SESSION_BUS_ADDRESS
+      - XDG_RUNTIME_DIR
+      - XDG_CONFIG_HOME
+      - XDG_DATA_HOME
+      - GNOME_KEYRING_CONTROL
+      - ORCA_DOCKER_SSH_*

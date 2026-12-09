@@ -73,6 +73,7 @@ interface IconBadgeProps {
 export function IconBadge(props: IconBadgeProps) {
   return (
     <span
+      data-slot='icon-badge'
       className={cn(
         iconBadgeVariants({ tone: props.tone, size: props.size }),
         props.className

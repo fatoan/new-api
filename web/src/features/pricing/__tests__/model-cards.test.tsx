@@ -631,7 +631,7 @@ describe('model cards', () => {
     const request = vi.spyOn(api, 'get').mockResolvedValue({
       data: { success: true, data: { models: [] } },
     })
-    const models = Array.from({ length: 21 }, (_, index) =>
+    const models = Array.from({ length: 19 }, (_, index) =>
       pricingModel({ id: index + 1, model_name: `model-${index + 1}` })
     )
     const user = userEvent.setup()
@@ -641,24 +641,45 @@ describe('model cards', () => {
       </QueryClientProvider>
     )
     expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(20)
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(18)
     expect(request).toHaveBeenCalledWith('/api/perf-metrics/summary', {
       params: {
         hours: 24,
-        recent_model: models.slice(0, 20).map((model) => model.model_name),
+        recent_model: models.slice(0, 18).map((model) => model.model_name),
       },
       paramsSerializer: { indexes: null },
     })
     await user.click(screen.getByRole('button', { name: 'Next page' }))
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { name: 'model-21' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'model-19' })).toBeVisible()
     expect(request).toHaveBeenLastCalledWith('/api/perf-metrics/summary', {
-      params: { hours: 24, recent_model: ['model-21'] },
+      params: { hours: 24, recent_model: ['model-19'] },
       paramsSerializer: { indexes: null },
     })
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Previous page' }))
     expect(screen.getByRole('heading', { name: 'model-1' })).toBeVisible()
+  })
+
+  it('fills complete rows across 1-, 2-, and 3-column grid breakpoints on a full page', () => {
+    vi.spyOn(api, 'get').mockResolvedValue({
+      data: { success: true, data: { models: [] } },
+    })
+    const models = Array.from({ length: 21 }, (_, index) =>
+      pricingModel({ id: index + 1, model_name: `model-${index + 1}` })
+    )
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ModelCardGrid models={models} onModelClick={vi.fn()} />
+      </QueryClientProvider>
+    )
+    const renderedCards = screen.getAllByRole('heading', { level: 3 })
+    const grid = renderedCards[0].closest('.grid')
+    expect(grid).toHaveClass('grid-cols-1', 'md:grid-cols-2', 'xl:grid-cols-3')
+    expect(renderedCards).toHaveLength(18)
+    for (const columns of [1, 2, 3]) {
+      expect(renderedCards.length % columns).toBe(0)
+    }
   })
 
   it('switches the card grid to three columns at the xl breakpoint instead of 2xl', () => {

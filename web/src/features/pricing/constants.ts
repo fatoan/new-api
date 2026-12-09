@@ -166,3 +166,10 @@ export type ViewMode = (typeof VIEW_MODES)[keyof typeof VIEW_MODES]
 
 /** Default page size for pricing table */
 export const DEFAULT_PRICING_PAGE_SIZE = 20
+
+/**
+ * Default page size for pricing card grid.
+ * Uses a multiple of 6 (lcm of 1, 2, and 3 columns) so full pages end with a
+ * complete last row across 1-, 2-, and 3-column responsive layouts.
+ */
+export const DEFAULT_PRICING_CARD_PAGE_SIZE = 18

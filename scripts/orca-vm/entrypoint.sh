@@ -27,10 +27,12 @@ if [ -n "${ORCA_SSH_PUBLIC_KEY:-}" ]; then
   chmod 0600 "$auth_keys"
 fi
 
-# Generate unique SSH host keys on first container start only;
-# preserve existing keys across container restarts and suspend/resume.
-if [ ! -f /etc/ssh/ssh_host_ed25519_key ] || [ ! -f /etc/ssh/ssh_host_ed25519_key.pub ]; then
-  ssh-keygen -A >&2
+# The recipe pins and cleans up a single host key. Keep it across restarts.
+host_key=/etc/ssh/ssh_host_ed25519_key
+if [ ! -f "$host_key" ]; then
+  ssh-keygen -q -t ed25519 -N '' -f "$host_key" >&2
+elif [ ! -s "$host_key.pub" ]; then
+  ssh-keygen -y -f "$host_key" > "$host_key.pub"
 fi
 
 /usr/sbin/sshd -t >&2

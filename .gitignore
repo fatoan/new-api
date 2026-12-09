@@ -44,3 +44,10 @@ relaykit/relayconvert/chat_responses_live_local_test.go
 service/openaicompat/chat_responses_live_local_test.go
 go.work
 go.work.sum
+
+# Local Orca Docker+SSH per-workspace state and generated SSH keys
+scripts/orca-vm/.local/
+scripts/orca-vm/docker-ssh-state.json
+scripts/orca-vm/id_*
+scripts/orca-vm/*.key
+scripts/orca-vm/*.pub

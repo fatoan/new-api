@@ -539,15 +539,7 @@ wait_for_ssh_ready() {
   local last_err=""
 
   while [ "$SECONDS" -lt "$deadline" ]; do
-    if last_err="$(ssh \
-      -i "$identity_file" \
-      -p "$port" \
-      -o IdentitiesOnly=yes \
-      -o BatchMode=yes \
-      -o StrictHostKeyChecking=yes \
-      -o UserKnownHostsFile="$ORCA_VM_KNOWN_HOSTS" \
-      -o ConnectTimeout=5 \
-      "${username}@127.0.0.1" true 2>&1)"; then
+    if last_err="$(ssh_into_container "$port" "$username" "$identity_file" true 2>&1)"; then
       return 0
     fi
     sleep 0.4
@@ -709,6 +701,8 @@ ssh_into_container() {
     -o IdentitiesOnly=yes \
     -o BatchMode=yes \
     -o StrictHostKeyChecking=yes \
+    -o HostKeyAlgorithms=ssh-ed25519 \
+    -o UpdateHostKeys=no \
     -o UserKnownHostsFile="$ORCA_VM_KNOWN_HOSTS" \
     -o ConnectTimeout=5 \
     "${username}@127.0.0.1" "$@"

@@ -81,6 +81,7 @@ RUN groupadd --gid "${DEV_GID}" "${DEV_USER}" \
 RUN install -d -m 0755 /etc/ssh/sshd_config.d /run/sshd \
     && printf '%s\n' \
         'Port 22' \
+        'HostKey /etc/ssh/ssh_host_ed25519_key' \
         'PermitRootLogin no' \
         'PasswordAuthentication no' \
         'KbdInteractiveAuthentication no' \
@@ -133,6 +134,9 @@ RUN printf '%s\n' \
         "/home/${DEV_USER}/.cache/go-build" \
         "/home/${DEV_USER}/.bun/install/cache" \
         "/home/${DEV_USER}/.local/bin" \
+    && chown -R "${DEV_USER}:${DEV_USER}" \
+        "/home/${DEV_USER}/.local" "/home/${DEV_USER}/.cache" \
+        "/home/${DEV_USER}/.bun" "/home/${DEV_USER}/go" \
     && install -d -m 0700 -o "${DEV_USER}" -g "${DEV_USER}" "/home/${DEV_USER}/.ssh"
 
 COPY entrypoint.sh /usr/local/bin/orca-docker-ssh-entrypoint

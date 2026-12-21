@@ -150,3 +150,24 @@ For commercial licensing, please contact support@quantumnous.com
     -webkit-text-fill-color: currentColor;
   }
 }
+
+@supports not (color: color-mix(in oklab, white, transparent)) {
+  :root.light {
+    --compat-warning-rgb: 205, 137, 0;
+  }
+
+  :root.dark {
+    --compat-warning-rgb: 249, 156, 0;
+  }
+
+  :root [class~='bg-warning/10'][class~='border-warning/50'] {
+    background-color: rgba(var(--compat-warning-rgb), 0.1);
+    border-color: rgba(var(--compat-warning-rgb), 0.5);
+  }
+}
+
+@supports not (translate: 0px 1px) {
+  [data-slot='switch'][aria-checked='true'] [data-slot='switch-thumb'] {
+    transform: translateX(calc(100% - 2px));
+  }
+}
